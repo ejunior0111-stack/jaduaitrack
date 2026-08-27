@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jadu Lead Radar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="radar-dot" aria-hidden="true"></span>
+      <div>
+        <div class="brand-name">Jadu Lead Radar</div>
+        <div class="brand-sub">Kutafuta biashara Tanzania zinazohitaji tovuti &amp; AI</div>
+      </div>
+    </div>
+    <a class="btn btn-ghost" id="jadu-link" href="https://jadutechnologyus.netlify.app/" target="_blank" rel="noopener">
+      Jadu Technology ↗
+    </a>
+  </header>
+
+  <main class="wrap">
+    <section class="stats" id="stats">
+      <div class="stat-card">
+        <div class="stat-value" id="stat-total">–</div>
+        <div class="stat-label">Leads jumla</div>
+      </div>
+      <div class="stat-card stat-new">
+        <div class="stat-value" id="stat-new">–</div>
+        <div class="stat-label">Mpya</div>
+      </div>
+      <div class="stat-card stat-contacted">
+        <div class="stat-value" id="stat-contacted">–</div>
+        <div class="stat-label">Wameshawasiliana</div>
+      </div>
+      <div class="stat-card stat-converted">
+        <div class="stat-value" id="stat-converted">–</div>
+        <div class="stat-label">Wamekuwa wateja</div>
+      </div>
+    </section>
+
+    <section class="filters">
+      <select id="filter-city"><option value="">Mji: Zote</option></select>
+      <select id="filter-category"><option value="">Aina: Zote</option></select>
+      <select id="filter-status">
+        <option value="">Hali: Zote</option>
+        <option value="new">Mpya</option>
+        <option value="contacted">Nimewasiliana</option>
+        <option value="replied">Amejibu</option>
+        <option value="converted">Amekuwa mteja</option>
+        <option value="not_interested">Hana hamu</option>
+      </select>
+      <button id="refresh-btn" class="btn btn-ghost">Onyesha upya</button>
+    </section>
+
+    <section id="leads-list" class="leads-list">
+      <div class="empty-state" id="empty-state">
+        Inapakia leads...
+      </div>
+    </section>
+  </main>
+
+  <template id="lead-card-template">
+    <article class="lead-card">
+      <div class="lead-main">
+        <h3 class="lead-name"></h3>
+        <div class="lead-meta">
+          <span class="lead-category"></span>
+          <span class="dot-sep">•</span>
+          <span class="lead-city"></span>
+        </div>
+        <div class="lead-address"></div>
+        <div class="lead-phone mono"></div>
+      </div>
+      <div class="lead-actions">
+        <span class="status-pill"></span>
+        <a class="btn btn-whatsapp" target="_blank" rel="noopener">Tuma WhatsApp</a>
+        <select class="status-select">
+          <option value="new">Mpya</option>
+          <option value="contacted">Nimewasiliana</option>
+          <option value="replied">Amejibu</option>
+          <option value="converted">Amekuwa mteja</option>
+          <option value="not_interested">Hana hamu</option>
+        </select>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

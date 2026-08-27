@@ -1,0 +1,32 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/api/env-public"
+  to = "/.netlify/functions/env-public"
+  status = 200
+
+[[redirects]]
+  from = "/api/leads-meta"
+  to = "/.netlify/functions/leads-meta"
+  status = 200
+
+[[redirects]]
+  from = "/api/leads"
+  to = "/.netlify/functions/leads"
+  status = 200
+
+[[redirects]]
+  from = "/api/search-queries"
+  to = "/.netlify/functions/search-queries"
+  status = 200
+
+[[redirects]]
+  from = "/api/search-run"
+  to = "/.netlify/functions/search-run"
+  status = 200
+
+# Hii inaendesha utafutaji wa leads mpya kila siku saa 6:00 asubuhi EAT (03:00 UTC)
+[functions."scheduled-search"]
+  schedule = "0 3 * * *"
